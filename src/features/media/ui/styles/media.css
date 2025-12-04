@@ -1,0 +1,71 @@
+.lk-device-menu {
+  width: max-content;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 350px;
+  padding: 0.5rem;
+  white-space: nowrap;
+  background-color: #1e1f22;
+  border: 1px solid var(--lk-border-color);
+  border-radius: 10px;
+  box-shadow: var(--lk-box-shadow);
+}
+
+.lk-list li {
+  padding: 0;
+  margin: 0;
+  border-radius: 0px;
+  width: 330px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: #dcddde;
+  font-size: 12px;
+}
+
+.lk-list .lk-button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lk-list .lk-button:hover {
+  background-color: #36393f;
+}
+
+.lk-list li[data-lk-active="true"] .lk-button {
+  background-color: #6366f1;
+  color: #ffffff;
+  border-radius: 5px;
+}
+
+.lk-list .lk-button:focus {
+  outline: none;
+}
+
+.lk-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lk-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lk-list::-webkit-scrollbar-thumb {
+  background: #202225;
+  border-radius: 4px;
+}
+
+.lk-list::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

@@ -1,0 +1,16 @@
+export const enum ERouteNames {
+  DEFAULT_ROUTE = "/",
+  CHANNELS_ROUTE = "channels",
+  SERVER_REDIRECT_ROUTE = ":serverId/:channelId?",
+  ME_ROUTE = "@me",
+  FRIEND_ROUTE = "friends",
+  CONVERSATION_REQUEST_ROUTE = "all-conversations",
+  SHOP_ROUTE = "shop",
+  STORE_ROUTE = "store",
+  CONVERSATION = ":conversationId",
+  INVITE_ROUTE = "invite/:inviteId/:serverId",
+  AUTH_ROUTE = "auth",
+  LOGIN_ROUTE = "login",
+  REGISTER_ROUTE = "register",
+  EMPTY_ROUTE = "",
+}

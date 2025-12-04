@@ -1,0 +1,20 @@
+.lk-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+}
+
+.lk-grid-layout.single-participant {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lk-grid-layout.single-participant > * {
+  flex: 1;
+  min-width: 300px;
+  height: 100%;
+}

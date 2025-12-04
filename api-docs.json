@@ -1,0 +1,885 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Blimfy Swagger",
+    "description": "Официальная документация API",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080/blimfy",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [{ "JWT авторизация": [] }],
+  "tags": [
+    {
+      "name": "AuthController",
+      "description": "Контроллер для работы с авторизацией пользователей"
+    },
+    {
+      "name": "ServerController",
+      "description": "Контроллер для работы с серверами пользователей"
+    },
+    {
+      "name": "UserController",
+      "description": "Контроллер для работы с информацией пользователей"
+    },
+    {
+      "name": "ConservationController",
+      "description": "Контроллер для работы с личными диалогами пользователей"
+    },
+    {
+      "name": "DirectMessageController",
+      "description": "Контроллер для работы с личными сообщениями пользователей"
+    },
+    {
+      "name": "InviteController",
+      "description": "Контроллер для работы с приглашениями на сервера"
+    },
+    {
+      "name": "ChannelController",
+      "description": "Контроллер для работы с каналами серверов"
+    },
+    {
+      "name": "TextMessageController",
+      "description": "Контроллер для работы с сообщениями каналов серверов"
+    }
+  ],
+  "paths": {
+    "/v1/text-messages": {
+      "put": {
+        "tags": ["TextMessageController"],
+        "summary": "Обновить текстовое сообщение",
+        "operationId": "modifyTextMessage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TextMessageDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "$ref": "#/components/schemas/TextMessageDto" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["TextMessageController"],
+        "summary": "Создать текстовое сообщение",
+        "operationId": "createTextMessage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TextMessageDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "$ref": "#/components/schemas/TextMessageDto" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/servers": {
+      "put": {
+        "tags": ["ServerController"],
+        "summary": "Обновить сервер",
+        "operationId": "modifyServer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ServerDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/ServerDto" } }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["ServerController"],
+        "summary": "Создать сервер",
+        "operationId": "createServer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewServerDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/ServerDto" } }
+            }
+          }
+        }
+      }
+    },
+    "/v1/direct-messages": {
+      "put": {
+        "tags": ["DirectMessageController"],
+        "summary": "Обновить личное сообщение",
+        "operationId": "modifyDirectMessage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewDirectMessageDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "$ref": "#/components/schemas/DirectMessageDto" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["DirectMessageController"],
+        "summary": "Создать личное сообщение",
+        "operationId": "createDirectMessage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DirectMessageDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "$ref": "#/components/schemas/DirectMessageDto" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/channels": {
+      "put": {
+        "tags": ["ChannelController"],
+        "summary": "Обновить канал сервера",
+        "operationId": "modifyChannel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ChannelDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/ChannelDto" } }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["ChannelController"],
+        "summary": "Создать канал сервера",
+        "operationId": "createChannel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewChannelDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/ChannelDto" } }
+            }
+          }
+        }
+      }
+    },
+    "/v1/invites": {
+      "post": {
+        "tags": ["InviteController"],
+        "summary": "Создать/Обновить приглашение на сервер",
+        "operationId": "saveInvite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/InviteDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/InviteDto" } }
+            }
+          }
+        }
+      }
+    },
+    "/v1/invites/{inviteId}": {
+      "post": {
+        "tags": ["InviteController"],
+        "summary": "Использовать приглашение на сервер",
+        "operationId": "useInvite",
+        "parameters": [
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "type": "string", "format": "uuid" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["InviteController"],
+        "summary": "Удалить приглашение на сервер",
+        "operationId": "deleteInvite",
+        "parameters": [
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK", "content": {} } }
+      }
+    },
+    "/v1/conservations": {
+      "post": {
+        "tags": ["ConservationController"],
+        "summary": "Создать личный диалог",
+        "operationId": "createConservation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewConservationDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "$ref": "#/components/schemas/ConservationDto" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/sign-up": {
+      "post": {
+        "tags": ["AuthController"],
+        "summary": "Зарегистрировать нового пользователя",
+        "operationId": "signUp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SignUpDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/TokenDto" } }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/auth/sign-in": {
+      "post": {
+        "tags": ["AuthController"],
+        "summary": "Авторизовать существующего пользователя",
+        "operationId": "signIn",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SignInDto" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/TokenDto" } }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/users": {
+      "get": {
+        "tags": ["UserController"],
+        "summary": "Получить информацию о пользователе",
+        "operationId": "getCurrentUser",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/UserDto" } }
+            }
+          }
+        }
+      }
+    },
+    "/v1/users/servers": {
+      "get": {
+        "tags": ["UserController"],
+        "summary": "Получить все сервера пользователя",
+        "operationId": "findUserServers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ServerDto" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/users/conservations": {
+      "get": {
+        "tags": ["UserController"],
+        "summary": "Получить все личные диалоги пользователя",
+        "operationId": "findUserConservations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConservationTitleDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/servers/{serverId}": {
+      "get": {
+        "tags": ["ServerController"],
+        "summary": "Получить сервер",
+        "operationId": "findServer",
+        "parameters": [
+          {
+            "name": "serverId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/ServerDto" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["ServerController"],
+        "summary": "Удалить сервер",
+        "operationId": "deleteServer",
+        "parameters": [
+          {
+            "name": "serverId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK", "content": {} } }
+      }
+    },
+    "/v1/servers/{serverId}/members": {
+      "get": {
+        "tags": ["ServerController"],
+        "summary": "Получить всех участников сервера",
+        "operationId": "findServerMembers",
+        "parameters": [
+          {
+            "name": "serverId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/MemberDto" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/servers/{serverId}/invites": {
+      "get": {
+        "tags": ["ServerController"],
+        "summary": "Получить все приглашения сервера",
+        "operationId": "findServerInvites",
+        "parameters": [
+          {
+            "name": "serverId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/InviteDto" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/servers/{serverId}/channels": {
+      "get": {
+        "tags": ["ServerController"],
+        "summary": "Получить все каналы сервера",
+        "operationId": "findServerChannels",
+        "parameters": [
+          {
+            "name": "serverId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ChannelDto" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/conservations/{conservationId}/messages": {
+      "get": {
+        "tags": ["ConservationController"],
+        "summary": "Получить страницу с сообщениями личного диалога",
+        "operationId": "findConservationDirectMessages",
+        "parameters": [
+          {
+            "name": "conservationId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer", "format": "int32" }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer", "format": "int32" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/DirectMessageDto" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/channels/{channelId}": {
+      "get": {
+        "tags": ["ChannelController"],
+        "summary": "Получить канал по его идентификатору",
+        "operationId": "findChannel",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/ChannelDto" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["ChannelController"],
+        "summary": "Удалить канал по его идентификатору",
+        "operationId": "deleteChannel",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK", "content": {} } }
+      }
+    },
+    "/v1/channels/{channelId}/messages": {
+      "get": {
+        "tags": ["ChannelController"],
+        "summary": "Получить страницу с сообщениями канала",
+        "operationId": "findChannelMessages",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer", "format": "int32" }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer", "format": "int32" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/TextMessageDto" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/users/servers/{serverId}": {
+      "delete": {
+        "tags": ["UserController"],
+        "summary": "Покинуть сервер пользователем",
+        "operationId": "leaveServer",
+        "parameters": [
+          {
+            "name": "serverId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK", "content": {} } }
+      }
+    },
+    "/v1/text-messages/{textMessageId}": {
+      "delete": {
+        "tags": ["TextMessageController"],
+        "summary": "Удалить текстовое сообщение",
+        "operationId": "deleteTextMessage",
+        "parameters": [
+          {
+            "name": "textMessageId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK", "content": {} } }
+      }
+    },
+    "/v1/servers/{serverId}/member/{memberId}": {
+      "delete": {
+        "tags": ["ServerController"],
+        "summary": "Кикнуть участника сервера",
+        "operationId": "deleteServerMember",
+        "parameters": [
+          {
+            "name": "serverId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK", "content": {} } }
+      }
+    },
+    "/v1/direct-messages/{directMessageId}": {
+      "delete": {
+        "tags": ["DirectMessageController"],
+        "summary": "Удалить личное сообщение",
+        "operationId": "deleteDirectMessage",
+        "parameters": [
+          {
+            "name": "directMessageId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK", "content": {} } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TextMessageDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "authorId": { "type": "string", "format": "uuid" },
+          "channelId": { "type": "string", "format": "uuid" },
+          "content": { "type": "string" },
+          "fileUrl": { "type": "string" },
+          "createdDate": { "type": "string", "format": "date-time" },
+          "updatedDate": { "type": "string", "format": "date-time" }
+        }
+      },
+      "ServerDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "ownerId": { "type": "string", "format": "uuid" },
+          "name": { "type": "string" },
+          "createdDate": { "type": "string", "format": "date-time" },
+          "avatarUrl": { "type": "string" }
+        }
+      },
+      "NewDirectMessageDto": {
+        "type": "object",
+        "properties": {
+          "conservationId": { "type": "string", "format": "uuid" },
+          "content": { "type": "string" },
+          "fileUrl": { "type": "string" }
+        }
+      },
+      "DirectMessageDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "authorId": { "type": "string", "format": "uuid" },
+          "conservationId": { "type": "string", "format": "uuid" },
+          "content": { "type": "string" },
+          "fileUrl": { "type": "string" },
+          "createdDate": { "type": "string", "format": "date-time" },
+          "updatedDate": { "type": "string", "format": "date-time" }
+        }
+      },
+      "ChannelDto": {
+        "type": "object",
+        "description": "Информация о существующем канале сервера",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "serverId": { "type": "string", "format": "uuid" },
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["TEXT", "VOICE"] }
+        }
+      },
+      "NewServerDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "avatarUrl": { "type": "string" }
+        }
+      },
+      "InviteDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "serverId": { "type": "string", "format": "uuid" },
+          "authorId": { "type": "string", "format": "uuid" }
+        }
+      },
+      "NewConservationDto": {
+        "type": "object",
+        "properties": {
+          "firstUserId": { "type": "string", "format": "uuid" },
+          "secondUserId": { "type": "string", "format": "uuid" }
+        }
+      },
+      "ConservationDto": {
+        "type": "object",
+        "properties": { "id": { "type": "string", "format": "uuid" } }
+      },
+      "NewChannelDto": {
+        "type": "object",
+        "description": "Информация о новом канале сервера",
+        "properties": {
+          "serverId": { "type": "string", "format": "uuid" },
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["TEXT", "VOICE"] }
+        }
+      },
+      "SignUpDto": {
+        "type": "object",
+        "description": "Данные нового пользователя",
+        "properties": {
+          "email": { "type": "string", "description": "Электронная почта" },
+          "username": { "type": "string", "description": "Имя пользователя" },
+          "password": { "type": "string", "description": "Пароль" }
+        },
+        "required": ["email", "password", "username"]
+      },
+      "TokenDto": {
+        "type": "object",
+        "description": "JWT токен авторизации пользователя",
+        "properties": {
+          "token": { "type": "string", "description": "JWT токен" }
+        },
+        "required": ["token"]
+      },
+      "SignInDto": {
+        "type": "object",
+        "description": "Данные авторизации пользователя",
+        "properties": {
+          "username": { "type": "string", "description": "Имя пользователя" },
+          "password": { "type": "string", "description": "Пароль" }
+        },
+        "required": ["password", "username"]
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "username": { "type": "string" },
+          "email": { "type": "string" },
+          "createdDate": { "type": "string", "format": "date-time" },
+          "avatarUrl": { "type": "string" }
+        }
+      },
+      "ConservationTitleDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "name": { "type": "string" },
+          "iconUrl": { "type": "string" }
+        }
+      },
+      "MemberDto": {
+        "type": "object",
+        "properties": {
+          "serverId": { "type": "string", "format": "uuid" },
+          "userId": { "type": "string", "format": "uuid" },
+          "id": { "type": "string", "format": "uuid" },
+          "createdDate": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "securitySchemes": {
+      "JWT авторизация": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  frontend:
+    build: .
+    container_name: blimfy-frontend-container
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    networks:
+      - frontend-network
+
+networks:
+  frontend-network:
+    driver: bridge

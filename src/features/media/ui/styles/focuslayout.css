@@ -1,0 +1,12 @@
+.lk-focus-layout {
+  display: grid;
+  grid-template-columns: auto;
+  grid-template-rows: 1fr;
+  gap: var(--lk-grid-gap);
+  width: 95%;
+  height: 90vh;
+  margin: 0 auto;
+  position: relative;
+  padding: var(--lk-grid-gap);
+  padding-top: 2rem;
+}

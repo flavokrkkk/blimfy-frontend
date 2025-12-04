@@ -1,0 +1,4 @@
+export const enum ESocketEvents {
+  NEW_TEXT_MESSAGE = "NEW_TEXT_MESSAGE",
+  REMOVE_TEXT_MESSAGE = "REMOVE_TEXT_MESSAGE",
+}
